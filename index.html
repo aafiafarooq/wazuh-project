@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wazuh Agent & n8n Automation Project</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; color: #333; }
+        header { background: #1e1e1e; color: white; padding: 25px; text-align: center; }
+        h1 { margin: 0; font-size: 32px; }
+        h2 { margin-top: 40px; }
+        section { max-width: 900px; margin: auto; padding: 25px; background: white; margin-top: 25px; border-radius: 8px; }
+        ul { line-height: 1.7; }
+        .code-block { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; white-space: pre-wrap; }
+        footer { text-align: center; padding: 20px; color: #777; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Wazuh Agent & n8n Automated Brute-Force Detection Project</h1>
+        <p>By Aafia Farooq</p>
+    </header>
+
+    <section>
+        <h2>1. Introduction</h2>
+        <p>
+            This website documents the complete workflow of installing, configuring, and integrating the
+            <strong>Wazuh Agent</strong> with <strong>n8n automation</strong> in order to detect and respond to simulated
+            brute-force attacks. The purpose of this project is to demonstrate SIEM rule customization,
+            event forwarding, and automated SOAR-style responses.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Installation of Wazuh Agent</h2>
+        <p>The following steps were performed on an Ubuntu machine:</p>
+        <ul>
+            <li>Removed broken/partial Wazuh installations</li>
+            <li>Downloaded and installed the correct Wazuh agent version</li>
+            <li>Connected the agent to the Wazuh Manager</li>
+            <li>Started and verified the agent service</li>
+        </ul>
+
+        <h3>Important Commands Used:</h3>
+        <div class="code-block">
+rm -rf /var/ossec/
+sudo apt purge wazuh-agent wazuh-manager -y
+sudo apt autoremove -y
+
+wget https://packages.wazuh.com/4.x/wazuh-agent_4.7.1-1_amd64.deb
+sudo apt install ./wazuh-agent_4.7.1-1_amd64.deb
+
+sudo nano /var/ossec/etc/ossec.conf
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
+        </div>
+    </section>
+
+    <section>
+        <h2>3. n8n Automation Setup</h2>
+        <ul>
+            <li>Installed n8n using npm</li>
+            <li>Started the workflow automation service</li>
+            <li>Created a workflow triggered by Wazuh alerts</li>
+            <li>Added a response action such as email notification or system lockout</li>
+        </ul>
+
+        <h3>Commands Used:</h3>
+        <div class="code-block">
+sudo apt install npm -y
+sudo npm install n8n -g
+n8n start
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Simulated Attack Testing</h2>
+        <p>
+            To validate the detection pipeline, multiple SSH brute-force attempts were generated from another
+            machine. These login failures were captured by Wazuh and automatically forwarded to n8n.
+        </p>
+        <p>
+            The workflow correctly executed the automated response configured during setup.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. Video Demonstration</h2>
+        <p>A demonstration video was recorded showing:</p>
+        <ul>
+            <li>Wazuh agent installation</li>
+            <li>Configuration changes</li>
+            <li>Brute-force attack simulation</li>
+            <li>Automated response running in n8n</li>
+        </ul>
+        <p><strong>Video Link:</strong> <a href="https://example.com/project-demo-video" target="_blank">https://example.com/project-demo-video</a></p>
+    </section>
+
+    <section>
+        <h2>6. Conclusion</h2>
+        <p>
+            This project successfully demonstrates a real-world security detection pipeline using Wazuh and
+            n8n. It shows how endpoint logs can be transformed into actionable automated responses using
+            SOAR-style workflows.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2025 — Project Website by Aafia Farooq</p>
+    </footer>
+</body>
+</html>
